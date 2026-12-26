@@ -2,7 +2,11 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
+		<meta name="mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+		<meta name="screen-orientation" content="landscape">
 		<title>子午判命</title>
 		<style>
 html, body, #canvas {
@@ -93,6 +97,7 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#171411">
+		<script src="mobile-compat.js"></script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -109,7 +114,7 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
-		<script id="godot-config" type="application/json">{"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":9730928,"index.wasm":38820072},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}</script>
+		<script id="godot-config" type="application/json">{"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":9731184,"index.wasm":38820072},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}</script>
 		<script>
 (function () {
 	const GODOT_THREADS_ENABLED = false;
@@ -193,12 +198,30 @@ body {
 		document.body.appendChild(script);
 	}
 
+	function sessionGet(key) {
+		try { return window.sessionStorage ? window.sessionStorage.getItem(key) : null; } catch (error) { return null; }
+	}
+	function sessionSet(key, value) {
+		try { if (window.sessionStorage) window.sessionStorage.setItem(key, value); } catch (error) {}
+	}
+	function sessionRemove(key) {
+		try { if (window.sessionStorage) window.sessionStorage.removeItem(key); } catch (error) {}
+	}
+
 	if (window.crossOriginIsolated) {
-		sessionStorage.removeItem('ziwu-coi-reload');
+		sessionRemove('ziwu-coi-reload');
 		startEngine();
-	} else if (window.isSecureContext && 'serviceWorker' in navigator && sessionStorage.getItem('ziwu-coi-reload') !== '1') {
-		sessionStorage.setItem('ziwu-coi-reload', '1');
-		navigator.serviceWorker.register('./coi-serviceworker.js', { scope: './' }).then(() => navigator.serviceWorker.ready).then(() => {
+	} else if (window.isSecureContext && 'serviceWorker' in navigator && sessionGet('ziwu-coi-reload') !== '1') {
+		sessionSet('ziwu-coi-reload', '1');
+		const swReady = Promise.race([
+			navigator.serviceWorker.register('./coi-serviceworker.js', { scope: './' }).then(() => navigator.serviceWorker.ready),
+			new Promise((resolve) => setTimeout(() => resolve(null), 6000)),
+		]);
+		swReady.then((registration) => {
+			if (!registration) {
+				startEngine();
+				return;
+			}
 			if (navigator.serviceWorker.controller) {
 				window.location.reload();
 			} else {

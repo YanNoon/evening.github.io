@@ -1,4 +1,4 @@
-﻿/* Enables cross-origin isolation on static hosts such as GitHub Pages and
+/* Enables cross-origin isolation on static hosts such as GitHub Pages and
  * keeps large runtime assets in Cache Storage for very fast repeat loads. */
 const CACHE_NAME = "ziwu-runtime-v1";
 
@@ -21,11 +21,22 @@ function isCacheableAsset(url) {
 		|| /\/index\.[^/]+\.(js|png)$/.test(path);
 }
 
+async function openRuntimeCache() {
+	try {
+		if (typeof caches === "undefined") return null;
+		return await caches.open(CACHE_NAME);
+	} catch (error) {
+		return null;
+	}
+}
+
 async function fetchWithIsolation(request, cache) {
 	const response = await fetch(request);
 	const isolated = withIsolationHeaders(response);
-	if (response.status === 200 && isCacheableAsset(request.url)) {
-		await cache.put(request, isolated.clone());
+	if (cache && response.status === 200 && isCacheableAsset(request.url)) {
+		try {
+			await cache.put(request, isolated.clone());
+		} catch (error) {}
 	}
 	return isolated;
 }
@@ -36,9 +47,15 @@ self.addEventListener("install", () => {
 
 self.addEventListener("activate", (event) => {
 	event.waitUntil(
-		caches.keys()
-			.then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
-			.then(() => self.clients.claim())
+		(async () => {
+			try {
+				if (typeof caches !== "undefined") {
+					const keys = await caches.keys();
+					await Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)));
+				}
+			} catch (error) {}
+			await self.clients.claim();
+		})()
 	);
 });
 
@@ -50,8 +67,11 @@ self.addEventListener("fetch", (event) => {
 	if (request.cache === "only-if-cached" && request.mode !== "same-origin") return;
 
 	event.respondWith((async () => {
-		const cache = await caches.open(CACHE_NAME);
-		const cached = isCacheableAsset(request.url) ? await cache.match(request) : null;
+		const cache = await openRuntimeCache();
+		let cached = null;
+		if (cache && isCacheableAsset(request.url)) {
+			try { cached = await cache.match(request); } catch (error) {}
+		}
 		const network = fetchWithIsolation(request, cache).catch((error) => {
 			if (cached) return cached;
 			throw error;
