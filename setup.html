@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>子午判命 · 证书安装与防火墙配置</title>
+<style>
+:root{--ink:#171411;--paper:#efe2c4;--red:#a92f26;--red2:#6f1d18;--gold:#c6a35b;--jade:#43655d;--muted:#756957}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#0d1110;color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong",serif}
+body{padding:12px;background:radial-gradient(circle at 50% 0,rgba(183,102,45,.24),transparent 36%),repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),#0d1110}
+.page{width:min(980px,100%);margin:0 auto;background:var(--paper);border:2px solid var(--gold);box-shadow:0 0 0 7px #171411,0 0 0 9px #654a26,0 20px 64px #000b;overflow:hidden}
+header{padding:26px 30px 21px;border-bottom:2px solid rgba(111,29,24,.25);background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 55%)}
+.eyebrow{font:700 12px/1.4 "Microsoft YaHei",sans-serif;letter-spacing:.28em;color:var(--red)}h1{margin:6px 0 5px;font-size:34px;line-height:1.15;letter-spacing:.08em}.subtitle{margin:0;font:14px/1.7 "Microsoft YaHei",sans-serif;color:#594c3a}
+main{padding:22px 30px 28px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.panel{padding:16px 17px;background:rgba(255,251,240,.48);border:1px solid rgba(117,105,87,.42);box-shadow:0 4px 12px rgba(40,28,12,.07)}
+.panel h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:20px;letter-spacing:.05em}.panel h2:before{content:"";width:9px;height:9px;background:var(--red);transform:rotate(45deg)}
+.panel p{font:13px/1.72 "Microsoft YaHei",sans-serif;color:#473c30;margin:0 0 9px}.panel p:last-child{margin-bottom:0}
+.quote{padding:11px 12px;background:rgba(169,47,38,.07);border-left:4px solid var(--red);font:12.5px/1.65 "Microsoft YaHei",sans-serif;color:#533f32}
+.fingerprint{margin-top:10px;padding:9px 10px;background:#1b1814;color:#dcc58e;border:1px solid #69522f;font:11px/1.55 Consolas,monospace;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 14px;border:1px solid var(--gold);background:var(--red);color:#f7ebcf;text-decoration:none;font:700 13px/1.2 "Microsoft YaHei",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}.btn:hover{filter:brightness(1.08)}.btn.disabled{opacity:.45;pointer-events:none}
+.section{margin-top:20px}.section-title{display:flex;align-items:center;gap:9px;margin:0 0 11px;font-size:21px;letter-spacing:.06em}.section-title:before{content:"";width:9px;height:9px;background:var(--red);transform:rotate(45deg)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.step{padding:14px 14px 13px;background:linear-gradient(145deg,#f7ecd5,#e1d0ac);border:1px solid #9c855d}.step h3{margin:0 0 7px;font-size:16px;color:var(--red2)}.step p,.step li{font:12.5px/1.65 "Microsoft YaHei",sans-serif;color:#493e31}.step p{margin:0}.step ol{margin:0;padding-left:18px}.step li{margin:3px 0}
+.firewall{padding:15px 16px;background:rgba(67,101,93,.08);border:1px solid rgba(67,101,93,.36)}
+.firewall p{font:12.5px/1.7 "Microsoft YaHei",sans-serif;color:#3e4d47;margin:0 0 9px}.code{display:block;width:100%;padding:10px 11px;background:#171b1a;color:#b8d1c6;border:1px solid #405952;font:11.5px/1.55 Consolas,monospace;overflow-wrap:anywhere;white-space:normal}.status-line{margin-top:9px;min-height:20px;font:700 12px/1.5 "Microsoft YaHei",sans-serif;color:#31524a}.status-line.warn{color:var(--red2)}
+.address-row{display:flex;flex-wrap:wrap;gap:8px}.address-row input{flex:1;min-width:190px;padding:9px 11px;border:1px solid #9a835b;background:#fffaf0;color:#2e261d;font:13px/1.4 Consolas,monospace}.address-row .btn{flex:0 0 auto;min-width:176px}.panel a,.card a,.step a{color:var(--red2);font-weight:700}.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.check{padding:12px 13px;border:1px dashed #9a835b;background:rgba(255,251,240,.4);font:12.5px/1.65 "Microsoft YaHei",sans-serif;color:#514434}.check strong{color:var(--red2)}
+footer{padding:14px 30px 18px;border-top:1px solid rgba(117,105,87,.38);display:flex;justify-content:space-between;gap:12px;color:#746650;font:12px/1.5 "Microsoft YaHei",sans-serif}footer a{color:var(--red2);text-decoration:none;border-bottom:1px dotted var(--red)}
+@media(max-width:760px){body{padding:6px}header{padding:20px 18px 16px}main{padding:17px 18px 22px}.hero-grid,.steps,.checklist{grid-template-columns:1fr}h1{font-size:29px}.section-title{font-size:19px}footer{padding:12px 18px 16px;flex-direction:column}}
+</style>
+<script src="mobile-compat.js"></script>
+</head>
+<body>
+<!--__SETUP_CONFIG_SCRIPT__-->
+<article class="page">
+  <header>
+    <div class="eyebrow">城隍庙 · 五木疑局</div>
+    <h1>证书安装与防火墙配置</h1>
+    <p class="subtitle">同网联动使用 HTTPS 页面与 WSS 加密通道。首次连接前，请让手机信任本机的“子午判命本地根证书”，并在电脑上放行本地子网端口。</p>
+  </header>
+  <main>
+    <section class="hero-grid">
+      <div class="panel">
+        <h2>第一步 · 下载并信任 CA 证书</h2>
+        <p>这个证书只用于当前电脑在局域网内提供 HTTPS/WSS 服务，私钥仅保存在电脑本机。安装后请勿将私钥文件发给他人。</p>
+        <div class="actions">
+          <a class="btn" id="certDownload" href="#">下载 CA 证书</a>
+          <button class="btn ghost" id="copyFingerprint" type="button">复制指纹</button>
+        </div>
+        <div class="fingerprint" id="fingerprintBox">SHA-256：--</div>
+      </div>
+      <div class="panel">
+        <h2>连接信息</h2>
+        <p class="quote">电脑局域网地址：<strong id="lanIp">--</strong><br>HTTPS 页面端口：<strong id="httpsPort">--</strong> · WSS 端口：<strong id="wsPort">--</strong><br>使用要求：手机与电脑连接同一个 Wi-Fi，且处于 HTTPS 安全上下文。</p>
+        <div class="actions">
+          <a class="btn" id="controllerLink" href="#">打开手机操控端</a>
+          <a class="btn ghost" id="guideLink" href="#">查看游玩引导</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="remoteSetupPanel" hidden>
+      <h2 class="section-title">连接电脑本机证书与防火墙页面</h2>
+      <div class="panel">
+        <p>当前打开的是公网引导页，CA 证书由运行游戏的电脑提供。请输入电脑三码入口上显示的局域网地址（例如 <strong>192.168.1.100:8060</strong>），然后打开电脑本机的证书安装与防火墙设置页。</p>
+        <div class="address-row">
+          <input id="computerAddress" type="text" inputmode="url" autocomplete="off" placeholder="192.168.1.100:8060">
+          <button class="btn" id="openLocalSetupBtn" type="button">打开本机证书安装页</button>
+        </div>
+        <div class="actions">
+          <a class="btn ghost" id="localCertDownload" href="#">下载本机 CA 证书</a>
+          <span class="status-line" id="remoteLookupStatus">填写地址后即可直接打开本机安装页。</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">手机与电脑的证书信任步骤</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>Android 手机</h3>
+          <ol>
+            <li>点击上方“下载 CA 证书”，保存 <strong>ziwu-local-ca.cer</strong>。</li>
+            <li>打开系统“设置 → 安全 → 加密与凭据 → 安装证书 → CA 证书”。</li>
+            <li>选择刚下载的证书并确认安装；不同品牌路径名称可能略有差异。</li>
+            <li>重新用 Chrome 或系统浏览器扫描操控端二维码。</li>
+          </ol>
+        </div>
+        <div class="step">
+          <h3>iPhone / iPad</h3>
+          <ol>
+            <li>用 Safari 点击上方“下载 CA 证书”，允许下载描述文件。</li>
+            <li>打开“设置 → 已下载描述文件”，安装该描述文件。</li>
+            <li>进入“设置 → 通用 → 关于本机 → 证书信任设置”。</li>
+            <li>为 <strong>Ziwu Panding Local Root CA</strong> 打开“完全信任”。</li>
+          </ol>
+        </div>
+        <div class="step">
+          <h3>Windows 电脑</h3>
+          <ol>
+            <li>下载证书后双击 <strong>ziwu-local-ca.cer</strong>。</li>
+            <li>选择“安装证书 → 当前用户 → 将所有的证书都放入下列存储”。</li>
+            <li>选择“受信任的根证书颁发机构”，完成导入。</li>
+            <li>重启浏览器后打开 HTTPS 操控页或引导页。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">第二步 · 配置 Windows 防火墙</h2>
+      <div class="firewall">
+        <p>同网联动只开放本地子网访问：HTTP 证书引导端口 <strong id="httpRange">8060-8083</strong>，HTTPS/WSS 端口 <strong id="secureRange">8443-8474</strong>。规则已限制为“本地子网”，不会向互联网开放。</p>
+        <div class="actions" id="autoFirewallActions">
+          <button class="btn" id="firewallBtn" type="button">在电脑上一键放行防火墙</button>
+        </div>
+        <p style="margin-top:10px">若按钮未生效，请在游戏目录的 PowerShell 中手动执行：</p>
+        <code class="code" id="firewallCommand">powershell -NoProfile -ExecutionPolicy Bypass -File ".\tools\configure_firewall.ps1"</code>
+        <div class="status-line" id="firewallStatus">自动放行会弹出 Windows 管理员权限确认窗口。</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">第三步 · 扫码前检查</h2>
+      <div class="checklist">
+        <div class="check"><strong>网络：</strong>手机和电脑连接同一个 Wi-Fi；手机不要启用会隔离局域网的“访客网络”。</div>
+        <div class="check"><strong>证书：</strong>已安装并信任“子午判命本地根证书”，且浏览器地址栏显示 HTTPS。</div>
+        <div class="check"><strong>电脑公屏：</strong>已点击“电脑进入公屏”，并选择了要游玩的案卷。</div>
+        <div class="check"><strong>手机体感：</strong>打开操控端后点击“启用手机体感”，允许动作与方向权限；建议横屏。</div>
+      </div>
+    </section>
+  </main>
+  <footer><span>证书仅用于本地 HTTPS/WSS 加密，私钥始终保留在电脑端。</span><a id="footerGuide" href="#">返回游玩引导</a></footer>
+</article>
+<script>
+(function(){
+  const defaults = {
+    room: "default",
+    certUrl: "",
+    certPemUrl: "",
+    controllerUrl: "",
+    guideUrl: "./guide.html",
+    lanIp: "",
+    httpPort: 8060,
+    httpsPort: 8443,
+    wsPort: 8444,
+    fingerprint: "",
+    firewallCommand: 'powershell -NoProfile -ExecutionPolicy Bypass -File ".\\tools\\configure_firewall.ps1"',
+    localDesktop: false,
+    firewallToken: ""
+  };
+  const cfg = Object.assign({}, defaults, window.__ZIWU_SETUP_CONFIG__ || {});
+  const $ = id => document.getElementById(id);
+  const hasLocalConfig = !!cfg.certUrl;
+
+  function setLink(id, href, enabled){
+    const el = $(id);
+    if (!el) return;
+    if (enabled) {
+      el.href = href;
+      el.classList.remove("disabled");
+      el.removeAttribute("aria-disabled");
+    } else {
+      el.href = "#";
+      el.classList.add("disabled");
+      el.setAttribute("aria-disabled", "true");
+    }
+  }
+
+  function updateRanges(httpPort, httpsPort){
+    const hp = Number(httpPort) || 8060;
+    const sp = Number(httpsPort) || 8443;
+    $("httpRange").textContent = hp + "-" + (hp + 23);
+    $("secureRange").textContent = sp + "-" + (sp + 31);
+  }
+
+  function applyConnection(info){
+    $("lanIp").textContent = info.host || "--";
+    $("httpsPort").textContent = info.httpsPort ? String(info.httpsPort) : "--";
+    $("wsPort").textContent = info.httpsPort ? String(Number(info.httpsPort) + 1) : "--";
+    updateRanges(info.httpPort, info.httpsPort);
+    setLink("certDownload", info.certUrl, !!info.certUrl);
+    setLink("localCertDownload", info.certUrl, !!info.certUrl);
+    setLink("controllerLink", info.controllerUrl, !!info.controllerUrl);
+    if (info.fingerprint) {
+      $("fingerprintBox").textContent = "SHA-256：" + info.fingerprint;
+    } else if (!hasLocalConfig) {
+      $("fingerprintBox").textContent = "SHA-256：请在本机证书安装页查看";
+    }
+  }
+
+  function parseComputerAddress(raw){
+    let value = String(raw || "").trim();
+    if (!value) throw new Error("请输入电脑局域网地址");
+    if (!/^https?:\/\//i.test(value)) {
+      value = "http://" + value;
+    }
+    let url;
+    try { url = new URL(value); } catch (e) { throw new Error("地址格式不正确"); }
+    if (!url.hostname) throw new Error("地址格式不正确");
+    const isHttps = url.protocol === "https:";
+    const host = url.hostname;
+    const httpPort = isHttps ? 8060 : (Number(url.port) || 8060);
+    const httpsPort = isHttps ? (Number(url.port) || 8443) : 8443;
+    return {
+      host: host,
+      httpPort: httpPort,
+      httpsPort: httpsPort,
+      setupUrl: "http://" + host + ":" + httpPort + "/setup",
+      certUrl: "http://" + host + ":" + httpPort + "/cert",
+      controllerUrl: "https://" + host + ":" + httpsPort + "/controller",
+      fingerprint: ""
+    };
+  }
+
+  applyConnection({
+    host: cfg.lanIp,
+    httpPort: cfg.httpPort,
+    httpsPort: cfg.httpsPort,
+    certUrl: cfg.certUrl,
+    controllerUrl: cfg.controllerUrl,
+    fingerprint: cfg.fingerprint
+  });
+  $("guideLink").href = cfg.guideUrl || "./guide.html";
+  $("footerGuide").href = cfg.guideUrl || "./guide.html";
+  $("firewallCommand").textContent = cfg.firewallCommand;
+
+  if (!hasLocalConfig) {
+    $("remoteSetupPanel").hidden = false;
+    $("lanIp").textContent = "填写电脑地址后显示";
+    $("httpsPort").textContent = "--";
+    $("wsPort").textContent = "--";
+    $("fingerprintBox").textContent = "SHA-256：请在本机证书安装页查看";
+    $("controllerLink").classList.add("disabled");
+  }
+
+  $("openLocalSetupBtn").onclick = function(){
+    const status = $("remoteLookupStatus");
+    try {
+      const info = parseComputerAddress($("computerAddress").value);
+      applyConnection(info);
+      $("certDownload").href = info.certUrl;
+      $("localCertDownload").href = info.certUrl;
+      $("controllerLink").href = info.controllerUrl;
+      $("controllerLink").classList.remove("disabled");
+      status.textContent = "正在打开本机证书安装页…";
+      status.className = "status-line";
+      window.open(info.setupUrl, "_blank", "noopener");
+    } catch (e) {
+      status.textContent = e.message || "地址格式不正确";
+      status.className = "status-line warn";
+    }
+  };
+  $("computerAddress").addEventListener("keydown", function(event){
+    if (event.key === "Enter") $("openLocalSetupBtn").click();
+  });
+
+  $("copyFingerprint").onclick = async function(){
+    if (!cfg.fingerprint && hasLocalConfig) return;
+    const value = cfg.fingerprint || "请打开电脑本机证书安装页查看证书指纹";
+    try {
+      await navigator.clipboard.writeText(cfg.fingerprint || location.href);
+      this.textContent = "已复制";
+      setTimeout(() => { this.textContent = "复制指纹"; }, 1200);
+    } catch (e) {
+      window.prompt("请复制证书指纹：", value);
+    }
+  };
+
+  if (!cfg.localDesktop || !cfg.firewallToken) {
+    $("autoFirewallActions").style.display = "none";
+    $("firewallStatus").textContent = "请在电脑的三码入口中点击“一键放行防火墙”，或以管理员身份在电脑上运行上面的命令。";
+    $("firewallStatus").className = "status-line warn";
+  }
+
+  $("firewallBtn").onclick = async function(){
+    const button = this;
+    button.disabled = true;
+    $("firewallStatus").className = "status-line";
+    $("firewallStatus").textContent = "正在请求 Windows 管理员权限…";
+    try {
+      const response = await fetch("/api/firewall/setup?token=" + encodeURIComponent(cfg.firewallToken), {cache: "no-store"});
+      const data = await response.json();
+      $("firewallStatus").textContent = data.message || (data.ok ? "已请求管理员权限。" : "配置失败。");
+      $("firewallStatus").className = "status-line" + (data.ok ? "" : " warn");
+    } catch (e) {
+      $("firewallStatus").textContent = "无法自动调用。请以管理员身份运行上方 PowerShell 命令。";
+      $("firewallStatus").className = "status-line warn";
+    } finally {
+      button.disabled = false;
+    }
+  };
+})();
+</script>
+</body>
+</html>

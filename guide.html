@@ -17,7 +17,7 @@ header{padding:27px 34px 23px;border-bottom:2px solid rgba(111,29,24,.25);backgr
 main{padding:23px 34px 30px;position:relative}
 .alert{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:14px 16px;background:rgba(169,47,38,.08);border-left:5px solid var(--red);margin-bottom:20px}.seal{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#f5e6c4;font-size:20px;font-weight:900}.alert strong{display:block;margin-bottom:3px;font:700 16px/1.4 "Microsoft YaHei",sans-serif;color:var(--red2)}.alert span{display:block;font:12.5px/1.65 "Microsoft YaHei",sans-serif;color:#514434}
 .section{margin-top:22px}.section-title{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:21px;color:var(--ink);letter-spacing:.07em}.section-title:before{content:"";width:10px;height:10px;background:var(--red);transform:rotate(45deg);flex:0 0 10px}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.card{padding:14px 15px;background:rgba(255,251,240,.42);border:1px solid rgba(117,105,87,.42);box-shadow:0 4px 12px rgba(40,28,12,.07)}.card h3{margin:0 0 7px;font-size:16.5px;color:var(--red2);letter-spacing:.04em}.card p,.card li{font:12.5px/1.72 "Microsoft YaHei",sans-serif;color:#443a2e}.card p{margin:0}.card ul,.card ol{margin:0;padding-left:19px}.card li{margin:2px 0}.card strong{color:#2e261d}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.card{padding:14px 15px;background:rgba(255,251,240,.42);border:1px solid rgba(117,105,87,.42);box-shadow:0 4px 12px rgba(40,28,12,.07)}.card h3{margin:0 0 7px;font-size:16.5px;color:var(--red2);letter-spacing:.04em}.card p,.card li{font:12.5px/1.72 "Microsoft YaHei",sans-serif;color:#443a2e}.card p{margin:0}.card ul,.card ol{margin:0;padding-left:19px}.card li{margin:2px 0}.card strong{color:#2e261d}.card a,.prep-card a{color:var(--red2);font-weight:700}
 .prep{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.prep-card{padding:13px 14px;background:linear-gradient(145deg,#f7ecd5,#e2d1ae);border:1px solid #9c855d}.prep-card h3{margin:0 0 6px;font-size:15.5px;color:var(--ink)}.prep-card p,.prep-card li{font:12.3px/1.68 "Microsoft YaHei",sans-serif;color:#493e31}.prep-card p{margin:0}.prep-card ul,.prep-card ol{margin:0;padding-left:18px}
 .steps{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.step{position:relative;padding:14px 14px 13px;background:linear-gradient(145deg,#f7ecd5,#e1d0ac);border:1px solid #9c855d;min-height:142px}.step:before{counter-increment:step;content:counter(step);position:absolute;right:10px;top:8px;font-size:32px;line-height:1;color:rgba(169,47,38,.17);font-weight:900}.step h3{margin:0 0 6px;padding-right:26px;font-size:15.5px;color:var(--ink)}.step p{margin:0;font:12.2px/1.66 "Microsoft YaHei",sans-serif;color:#493e31}
 .control-table{width:100%;border-collapse:collapse;background:rgba(255,251,240,.42);font:12.5px/1.6 "Microsoft YaHei",sans-serif}.control-table th,.control-table td{padding:9px 11px;border:1px solid rgba(117,105,87,.42);text-align:left;vertical-align:top}.control-table th{background:rgba(67,101,93,.12);color:#2f4e47;font-weight:700}.control-table td:first-child{width:24%;font-weight:700;color:var(--red2)}
@@ -45,16 +45,16 @@ footer{padding:13px 34px 17px;border-top:1px solid rgba(117,105,87,.38);display:
     <section class="section">
       <h2 class="section-title">选择适合你的入口</h2>
       <div class="cards">
-        <div class="card"><h3>一、同网联动 · 电脑公屏 + 手机操控</h3><p>手机和电脑连接同一个 Wi-Fi。电脑打开三码入口并点击<strong>“电脑进入公屏”</strong>；手机扫描第一个二维码打开 HTTPS 操控端。手机负责摇盅、判签喊采、质疑和起卦，电脑公屏负责选案、展示、选线索与最终宣判。</p></div>
-        <div class="card"><h3>二、展板直玩 · 手机独立游戏</h3><p>扫描展板上的第二个二维码，直接打开公网 HTTPS 游戏页面。无需连接现场电脑的 Wi-Fi，但手机必须能够访问互联网；进入后同样建议横屏，并按提示启用体感或使用屏幕按钮。</p></div>
+        <div class="card"><h3>一、同网联动 · 电脑公屏 + 手机操控</h3><p>手机和电脑连接同一个 Wi-Fi。电脑打开三码入口并点击<strong>“电脑进入公屏”</strong>；手机扫描第二个二维码打开同网联动安全引导页，证书受信任后会自动进入 HTTPS 操控端。手机负责摇盅、判签喊采、质疑和起卦，电脑公屏负责选案、展示、选线索与最终宣判。</p></div>
+        <div class="card"><h3>二、展板直玩 · 手机独立游戏</h3><p>扫描展板上的第三个二维码，直接打开公网 HTTPS 游戏页面。无需连接现场电脑的 Wi-Fi，但手机必须能够访问互联网；进入后同样建议横屏，并按提示启用体感或使用屏幕按钮。</p></div>
       </div>
-      <div class="quick-links"><a id="playLink" href="./index.html">直接进入游戏</a><a class="ghost" id="setupLink" href="/setup" target="_blank" rel="noopener">证书与防火墙安装说明</a></div>
+      <div class="quick-links"><a id="setupLink" href="./setup.html" target="_blank" rel="noopener">证书安装与防火墙设置</a><a class="ghost" id="playLink" href="./index.html">直接进入游戏</a></div>
     </section>
 
     <section class="section">
       <h2 class="section-title">开始前 · 证书、网络与授权</h2>
       <div class="prep">
-        <div class="prep-card"><h3>1. 下载并信任 CA 证书</h3><ul><li><strong>Android：</strong>下载 <code>ziwu-local-ca.cer</code>，在“设置 → 安全 → 加密与凭据 → 安装证书 → CA 证书”中安装。</li><li><strong>iPhone：</strong>下载描述文件并安装，再到“设置 → 通用 → 关于本机 → 证书信任设置”开启完全信任。</li><li><strong>Windows：</strong>导入“当前用户 → 受信任的根证书颁发机构”。</li></ul></div>
+        <div class="prep-card"><h3>1. 下载并信任 CA 证书</h3><ul><li><strong>Android：</strong>下载 <code>ziwu-local-ca.cer</code>，在“设置 → 安全 → 加密与凭据 → 安装证书 → CA 证书”中安装。</li><li><strong>iPhone：</strong>下载描述文件并安装，再到“设置 → 通用 → 关于本机 → 证书信任设置”开启完全信任。</li><li><strong>Windows：</strong>导入“当前用户 → 受信任的根证书颁发机构”。</li></ul><p style="margin-top:8px"><a id="setupLinkInline" href="./setup.html" target="_blank" rel="noopener">打开证书安装与防火墙设置页 →</a></p></div>
         <div class="prep-card"><h3>2. 连接同一个 Wi-Fi</h3><ul><li>只有“同网联动”要求手机和电脑在同一局域网。</li><li>不要使用会隔离设备的访客网络；部分路由器开启“AP 隔离”时也会导致设备互不可见。</li><li>展板直玩走公网 HTTPS，不需要连接现场 Wi-Fi。</li></ul></div>
         <div class="prep-card"><h3>3. 放行 Windows 防火墙</h3><ul><li>在电脑三码入口点击“一键放行防火墙”，在 Windows 权限弹窗中确认。</li><li>规则只开放本地子网：HTTP 证书引导端口 <code>8060-8083</code>，HTTPS/WSS 端口 <code>8443-8474</code>。</li><li>也可以管理员运行 <code>tools/configure_firewall.ps1</code>。</li></ul></div>
         <div class="prep-card"><h3>4. 使用 HTTPS 并授权体感</h3><ul><li>手机地址栏应显示 <strong>https://</strong>，而不是 http://。</li><li>打开操控端后点击“启用手机体感”，允许动作与方向访问。</li><li>手机每次识别到摇动都会震动；若权限被拒绝，可改用页面上的“摇动蓄力 / 继续蓄力”按钮，效果相同。</li></ul></div>
@@ -91,7 +91,7 @@ footer{padding:13px 34px 17px;border-top:1px solid rgba(117,105,87,.38);display:
     <section class="section">
       <h2 class="section-title">常见问题</h2>
       <div class="faq">
-        <details open><summary>为什么手机提示“HTTPS / WSS 安全连接尚未建立”？</summary><p>通常是还没有安装或信任本机 CA 证书。请打开证书安装说明页下载 <strong>ziwu-local-ca.cer</strong>，按手机系统完成安装与信任，然后彻底关闭浏览器标签页并重新扫描第一个二维码。仍是失败时，请确认手机与电脑在同一 Wi-Fi、电脑端窗口没有关闭、防火墙端口已放行。</p></details>
+        <details open><summary>为什么手机提示“HTTPS / WSS 安全连接尚未建立”？</summary><p>通常是还没有安装或信任本机 CA 证书。请打开证书安装说明页下载 <strong>ziwu-local-ca.cer</strong>，按手机系统完成安装与信任，然后彻底关闭浏览器标签页并重新扫描同网联动的第二个二维码。仍是失败时，请确认手机与电脑在同一 Wi-Fi、电脑端窗口没有关闭、防火墙端口已放行。</p></details>
         <details><summary>为什么点击“启用手机体感”后没有反应？</summary><p>体感传感器需要 HTTPS 安全上下文和浏览器运动权限。请确认地址栏为 https://、证书已受信任，并在弹窗中允许动作与方向访问。若设备本身没有加速度计，直接使用屏幕上的“摇一下 / 摇两下”按钮即可；摇盅和龟甲蓄力阶段，连续点击按钮同样会增加蓄力条。每次摇动会调用手机震动，但部分 iPhone 浏览器不支持网页震动。</p></details>
         <details><summary>手机扫码后打不开或一直显示连接断开？</summary><p>请依次检查：手机和电脑是否在同一 Wi-Fi；电脑上的游戏服务窗口是否仍在运行；Windows 防火墙是否放行 8443-8474 与 8060-8083 端口；路由器是否开启了 AP 隔离或访客网络隔离。排除后可手动输入三码入口显示的完整 https:// 地址。</p></details>
         <details><summary>电脑能识别手机上传的哪些传感器数据？</summary><p>手机操控端会通过 WSS 加密连接持续上传加速度（含重力与线性加速度）、陀螺仪旋转速率、设备方向角、采样间隔、摇动次数和体感启用状态。电脑端会实时解析并在三码入口与公屏 HUD 中显示这些数据。</p></details>
@@ -102,18 +102,25 @@ footer{padding:13px 34px 17px;border-top:1px solid rgba(117,105,87,.38);display:
   </main>
   <footer><span>子午判命 · 五木问心，八卷沉冤</span><a id="footerPlayLink" href="./index.html">直接进入游戏</a></footer>
 </article>
+<!--__GUIDE_CONFIG_SCRIPT__-->
 <script>
 (function(){
+  const cfg = window.__ZIWU_GUIDE_CONFIG__ || null;
   const path = location.pathname.replace(/\/+$/, "");
   const isServerGuide = path.endsWith("/guide");
-  if (isServerGuide) {
-    document.getElementById("playLink").href = "/play/index.html";
-    document.getElementById("footerPlayLink").href = "/play/index.html";
-  } else {
-    document.getElementById("playLink").href = "./index.html";
-    document.getElementById("footerPlayLink").href = "./index.html";
-    document.getElementById("setupLink").hidden = true;
+  let setupUrl = "./setup.html";
+  let playUrl = "./index.html";
+  if (cfg) {
+    setupUrl = cfg.setupUrl || setupUrl;
+    playUrl = cfg.playUrl || (isServerGuide ? "/play/index.html" : "./index.html");
+  } else if (isServerGuide) {
+    setupUrl = "/setup";
+    playUrl = "/play/index.html";
   }
+  document.getElementById("setupLink").href = setupUrl;
+  document.getElementById("setupLinkInline").href = setupUrl;
+  document.getElementById("playLink").href = playUrl;
+  document.getElementById("footerPlayLink").href = playUrl;
 })();
 </script>
 </body>
