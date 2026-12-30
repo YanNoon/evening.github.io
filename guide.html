@@ -45,7 +45,7 @@ footer{padding:13px 34px 17px;border-top:1px solid rgba(117,105,87,.38);display:
     <section class="section">
       <h2 class="section-title">选择适合你的入口</h2>
       <div class="cards">
-        <div class="card"><h3>一、同网联动 · 电脑公屏 + 手机操控</h3><p>手机和电脑连接同一个 Wi-Fi。电脑打开三码入口并点击<strong>“电脑进入公屏”</strong>；手机扫描第二个二维码打开同网联动安全引导页，证书受信任后会自动进入 HTTPS 操控端。手机负责摇盅、判签喊采、质疑和起卦，电脑公屏负责选案、展示、选线索与最终宣判。</p></div>
+        <div class="card"><h3>一、同网联动 · 电脑公屏 + 手机操控</h3><p>手机和电脑连接同一个 Wi-Fi。电脑打开本地三码页面，手机先扫描第二个二维码，完成证书引导并进入 HTTPS/WSS 操控端后，电脑端<strong>“进入本地游戏”</strong>按钮才会启用。手机负责弧形摇采、判签喊采、质疑、三次龟甲卜卦与迷阵倾斜，电脑公屏负责选案、展示、选线索与最终宣判。</p></div>
         <div class="card"><h3>二、展板直玩 · 手机独立游戏</h3><p>扫描展板上的第三个二维码，直接打开公网 HTTPS 游戏页面。无需连接现场电脑的 Wi-Fi，但手机必须能够访问互联网；进入后同样建议横屏，并按提示启用体感或使用屏幕按钮。</p></div>
       </div>
       <div class="quick-links"><a id="setupLink" href="./setup.html" target="_blank" rel="noopener">证书安装与防火墙设置</a><a class="ghost" id="playLink" href="./index.html">直接进入游戏</a></div>
@@ -57,19 +57,19 @@ footer{padding:13px 34px 17px;border-top:1px solid rgba(117,105,87,.38);display:
         <div class="prep-card"><h3>1. 下载并信任 CA 证书</h3><ul><li><strong>Android：</strong>下载 <code>ziwu-local-ca.cer</code>，在“设置 → 安全 → 加密与凭据 → 安装证书 → CA 证书”中安装。</li><li><strong>iPhone：</strong>下载描述文件并安装，再到“设置 → 通用 → 关于本机 → 证书信任设置”开启完全信任。</li><li><strong>Windows：</strong>导入“当前用户 → 受信任的根证书颁发机构”。</li></ul><p style="margin-top:8px"><a id="setupLinkInline" href="./setup.html" target="_blank" rel="noopener">打开证书安装与防火墙设置页 →</a></p></div>
         <div class="prep-card"><h3>2. 连接同一个 Wi-Fi</h3><ul><li>只有“同网联动”要求手机和电脑在同一局域网。</li><li>不要使用会隔离设备的访客网络；部分路由器开启“AP 隔离”时也会导致设备互不可见。</li><li>展板直玩走公网 HTTPS，不需要连接现场 Wi-Fi。</li></ul></div>
         <div class="prep-card"><h3>3. 放行 Windows 防火墙</h3><ul><li>在电脑三码入口点击“一键放行防火墙”，在 Windows 权限弹窗中确认。</li><li>规则只开放本地子网：HTTP 证书引导端口 <code>8060-8083</code>，HTTPS/WSS 端口 <code>8443-8474</code>。</li><li>也可以管理员运行 <code>tools/configure_firewall.ps1</code>。</li></ul></div>
-        <div class="prep-card"><h3>4. 使用 HTTPS 并授权体感</h3><ul><li>手机地址栏应显示 <strong>https://</strong>，而不是 http://。</li><li>打开操控端后点击“启用手机体感”，允许动作与方向访问。</li><li>手机每次识别到摇动都会震动；若权限被拒绝，可改用页面上的“摇动蓄力 / 继续蓄力”按钮，效果相同。</li></ul></div>
+        <div class="prep-card"><h3>4. 使用 HTTPS 并授权体感</h3><ul><li>手机地址栏应显示 <strong>https://</strong>，而不是 http://。</li><li>打开操控端后点击“启用手机体感”，允许动作与方向访问。</li><li>手机每次识别到摇动都会震动；若动作权限被拒绝，可用“摇一下 / 摇两下 / 摇动蓄力”按钮模拟摇动；迷阵环节必须启用方向传感器，电脑端也可用方向键/WASD 或按住鼠标拖动完成测试。</li></ul></div>
       </div>
     </section>
 
     <section class="section">
       <h2 class="section-title">一局怎么玩</h2>
       <div class="steps">
-        <div class="step"><h3>摇盅定采</h3><p>第一局开始时先摇一下手机开始，再持续摇动手机；盅子过程图会反复交替，过程图上方的蓄力条充满后停止并揭示本局五木采数。电脑端独立点击则三秒后自动停止。</p></div>
+        <div class="step"><h3>弧形判定摇采</h3><p>每局一次弧形判定，三局共三次。指针会沿弧线持续移动，摇动手机给它加速，停手后因阻尼减速并停在落区。绿色完美区随机出现，对应卢/雉；黄色普通区对应开/塞/犊/白/塔；红色失败区对应秃/撅/枭。起势不足会判重摇，过猛冲入失败区。</p></div>
         <div class="step"><h3>取签喊采</h3><p>电脑端可点击签筒旁的放大镜，手机端可直接选择对应判签。签面必须与自己的真实采数相符，也可以故意虚喊。</p></div>
         <div class="step"><h3>质疑判定</h3><p>对手声明后，摇一下表示质疑，摇两下表示不质疑。质疑成功或无人质疑时按实际采数决胜。</p></div>
-        <div class="step"><h3>三局拿线索</h3><p>共进行三局。胜局获得两条真线索；败局会混入伪线索。每局结果会记录在左下角。</p></div>
-        <div class="step"><h3>摇龟甲起卦</h3><p>三局结束后先点击“确认 / 继续”关闭提示，再连续摇两下手机（或点“摇两下”）开始摇动龟甲；随后持续摇动手机，直到蓄力条充满，三枚铜钱决定卦象。电脑端可直接点击龟甲，三秒后自动停止。</p></div>
-        <div class="step"><h3>指认真凶</h3><p>查看卷宗线索，至少选择五条不含【伪】、【疑】的真线索，再找出全部真凶并呈上证据；假印不能达到三枚。</p></div>
+        <div class="step"><h3>三局拿线索</h3><p>共进行三局。胜局获得两条真线索；败局会混入伪线索。每局结果会记录在左下角，三局胜负决定进入迷阵的木球数量与真假构成。</p></div>
+        <div class="step"><h3>三次龟甲卜卦</h3><p>三局结束后完成三次力度判定：握住手机连续摇动，系统记录峰值幅度与平均力度。轻摇→凶，中摇→平，重摇→吉，过猛→凶；摇动时龟甲过程图左右循环，停手恢复起始图。三次结果合成最终卦象，吉卦额外获得一条真线索。</p></div>
+        <div class="step"><h3>卷宗迷阵与指认</h3><p>选择至少五条线索并指认真凶后开启随机卷宗迷阵。已获线索全部化为木球：真线索与【疑】线索为普通黄色，【伪】线索为红色。横屏握持手机，向左/右/上/下倾斜时木球会向对应方向滚动；让全部黄色球滚入终点，红色球不得入终；红球入终会失败并可重试。破阵后再完成最终宣判。</p></div>
       </div>
     </section>
 
@@ -78,11 +78,11 @@ footer{padding:13px 34px 17px;border-top:1px solid rgba(117,105,87,.38);display:
       <table class="control-table">
         <thead><tr><th>当前环节</th><th>手机摇动</th><th>屏幕按钮 / 备用操作</th></tr></thead>
         <tbody>
-          <tr><td>摇盅蓄力</td><td>先摇一下开始，再持续摇动手机</td><td>连点“摇一下 / 摇动蓄力”</td></tr>
+          <tr><td>弧形判定摇采</td><td>摇动手机给指针加速，停手后阻尼减速</td><td>手机点“摇一下 / 摇动蓄力”；电脑点击判定条或按空格</td></tr>
           <tr><td>取签喊采</td><td>无需摇动</td><td>点击卢、雉、开、塞、犊、白、塔、秃、撅、枭对应判签</td></tr>
           <tr><td>是否质疑</td><td>摇一下＝质疑；摇两下＝不质疑</td><td>点击“摇一下”或“摇两下”</td></tr>
-          <tr><td>摇龟甲蓄力</td><td>先连续摇两下开始，再持续摇动手机</td><td>点“摇两下”开始，再连点“继续蓄力”</td></tr>
-          <tr><td>起卦提示 / 卦象完成</td><td>无需摇动</td><td>点击“确认 / 继续”</td></tr>
+          <tr><td>三次龟甲卜卦</td><td>握稳手机连续摇动三次，记录峰值与平均力度</td><td>手机连点“摇动蓄力 / 继续蓄力”；电脑按住判定条或空格</td></tr>
+          <tr><td>卷宗迷阵</td><td>手机横屏握持，向左/右/上/下倾斜即向对应方向滚动</td><td>电脑方向键/WASD 或按住鼠标拖动倾斜</td></tr>
         </tbody>
       </table>
       <div class="note"><strong>采数顺序：</strong>卢 ＞ 雉 ＞ 开 ＞ 塞 ＞ 犊 ＞ 白 ＞ 塔 ＞ 秃 ＞ 撅 ＞ 枭。卢为最高采，枭为最低采。</div>
@@ -92,11 +92,11 @@ footer{padding:13px 34px 17px;border-top:1px solid rgba(117,105,87,.38);display:
       <h2 class="section-title">常见问题</h2>
       <div class="faq">
         <details open><summary>为什么手机提示“HTTPS / WSS 安全连接尚未建立”？</summary><p>通常是还没有安装或信任本机 CA 证书。请打开证书安装说明页下载 <strong>ziwu-local-ca.cer</strong>，按手机系统完成安装与信任，然后彻底关闭浏览器标签页并重新扫描同网联动的第二个二维码。仍是失败时，请确认手机与电脑在同一 Wi-Fi、电脑端窗口没有关闭、防火墙端口已放行。</p></details>
-        <details><summary>为什么点击“启用手机体感”后没有反应？</summary><p>体感传感器需要 HTTPS 安全上下文和浏览器运动权限。请确认地址栏为 https://、证书已受信任，并在弹窗中允许动作与方向访问。若设备本身没有加速度计，直接使用屏幕上的“摇一下 / 摇两下”按钮即可；摇盅和龟甲蓄力阶段，连续点击按钮同样会增加蓄力条。每次摇动会调用手机震动，但部分 iPhone 浏览器不支持网页震动。</p></details>
+        <details><summary>为什么点击“启用手机体感”后没有反应？</summary><p>体感传感器需要 HTTPS 安全上下文和浏览器运动权限。请确认地址栏为 https://、证书已受信任，并在弹窗中允许动作与方向访问。若设备本身没有加速度计，可使用屏幕上的“摇一下 / 摇两下 / 摇动蓄力”按钮模拟摇动；卷宗迷阵必须启用方向传感器，电脑端可用方向键/WASD 或鼠标拖动。每次摇动会调用手机震动，但部分 iPhone 浏览器不支持网页震动。</p></details>
         <details><summary>手机扫码后打不开或一直显示连接断开？</summary><p>请依次检查：手机和电脑是否在同一 Wi-Fi；电脑上的游戏服务窗口是否仍在运行；Windows 防火墙是否放行 8443-8474 与 8060-8083 端口；路由器是否开启了 AP 隔离或访客网络隔离。排除后可手动输入三码入口显示的完整 https:// 地址。</p></details>
         <details><summary>电脑能识别手机上传的哪些传感器数据？</summary><p>手机操控端会通过 WSS 加密连接持续上传加速度（含重力与线性加速度）、陀螺仪旋转速率、设备方向角、采样间隔、摇动次数和体感启用状态。电脑端会实时解析并在三码入口与公屏 HUD 中显示这些数据。</p></details>
         <details><summary>展板二维码为什么与现场网络无关？</summary><p>展板二维码指向已经部署到公网 HTTPS 的完整 Web 游戏版本，手机通过互联网直接加载游戏，因此不要求连接现场电脑的 Wi-Fi。展板二维码只有在 <code>web_src/public_game_url.txt</code> 配置为真实公网 HTTPS 地址后才会生效。</p></details>
-        <details><summary>电脑公屏模式下手机能完成全部操作吗？</summary><p>手机操控端负责摇盅、判签喊采、质疑、起卦和确认继续。选择案卷、选择线索与真凶、呈上证据属于公屏上的精细点选，由电脑鼠标或触屏完成。</p></details>
+        <details><summary>电脑公屏模式下手机能完成全部操作吗？</summary><p>手机操控端负责弧形摇采、判签喊采、质疑、三次龟甲卜卦与迷阵倾斜；选择案卷、选择线索与真凶仍由电脑公屏完成。电脑端也保留鼠标和键盘备用操作。</p></details>
       </div>
     </section>
   </main>
